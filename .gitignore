@@ -1,0 +1,22 @@
+uav_auth/__pycache__/common.cpython-313.pyc
+uav_auth/gcs_pub.pem
+uav_auth/uav_pub.pem
+uav_auth/logs/*
+
+# Bytecode
+**/__pycache__/
+*.py[cod]
+
+# Local logs
+uav_auth/logs/
+
+# Private keys / certs
+uav_auth/*.pem
+
+# Editor / env / OS
+.vscode/
+venv/
+.env
+*.egg-info
+.DS_Store
+Thumbs.db
