@@ -1,4 +1,4 @@
-import hashlib, hmac, json, socket
+import hashlib, hmac, json, socket, time, sys, os, psutil
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import serialization
 
@@ -12,8 +12,7 @@ def xor_bytes(a: bytes, b: bytes) -> bytes:
 
 def xor_hex(a, b):
     """XOR two hex strings of same length (zero-pad if needed)"""
-    la = len(a)
-    lb = len(b)
+    la, lb = len(a), len(b)
     L = max(la, lb)
     a = a.zfill(L)
     b = b.zfill(L)
@@ -21,13 +20,18 @@ def xor_hex(a, b):
 
 # ---------------- ECC key helpers ----------------
 def generate_ecc_keypair():
+    start = time.time()
     priv = ec.generate_private_key(ec.SECP192R1())
     pub = priv.public_key()
+    end = time.time()
+    print(f"[Analysis] ECC key generation time: {(end - start)*1000:.3f} ms")
     return priv, pub
 
 def derive_shared_key(priv, pub):
+    start = time.time()
     shared = priv.exchange(ec.ECDH(), pub)
-    # return hex string
+    end = time.time()
+    print(f"[Analysis] ECDH derivation time: {(end - start)*1000:.3f} ms")
     return hashlib.sha256(shared).hexdigest()
 
 def serialize_pubkey(pub):
@@ -41,7 +45,6 @@ def deserialize_pubkey(pem):
 
 # ---------------- Keystream generator (HMAC-SHA256 counter) ----------------
 def _keystream(key_hex: str, length: int) -> bytes:
-    # key_hex => bytes key for HMAC
     key = bytes.fromhex(key_hex) if all(c in '0123456789abcdef' for c in key_hex.lower()) else key_hex.encode()
     out = b''
     counter = 0
@@ -55,21 +58,22 @@ def _keystream(key_hex: str, length: int) -> bytes:
 # ---------------- Sygncryption (keystream XOR + HMAC tag) ----------------
 def sygncrypt_encrypt(msg_dict, key_hex):
     """
-    msg_dict -> ciphertext_hex where ciphertext = (xor(plaintext, keystream) || tag)
-    tag = HMAC_SHA256(key, ciphertext_bytes)
-    Returns a hex string.
+    Encrypts message dict using lightweight Sygncryption.
+    Measures computation time and prints result.
     """
     plaintext = json.dumps(msg_dict).encode()
     ks = _keystream(key_hex, len(plaintext))
+    start = time.time()
     ct = xor_bytes(plaintext, ks)
     tag = hmac.new(bytes.fromhex(key_hex) if all(c in '0123456789abcdef' for c in key_hex.lower()) else key_hex.encode(),
                    ct, hashlib.sha256).digest()
+    end = time.time()
+    print(f"[Analysis] Sygncryption encryption time: {(end - start)*1000:.3f} ms")
     return (ct + tag).hex()
 
 def sygncrypt_decrypt(cipher_hex, key_hex):
     """
-    Input: cipher_hex (hex string of ct||tag)
-    Returns parsed JSON dict if HMAC verifies, else None
+    Decrypts Sygncryption message, verifies HMAC integrity, and measures decryption time.
     """
     try:
         blob = bytes.fromhex(cipher_hex)
@@ -84,7 +88,10 @@ def sygncrypt_decrypt(cipher_hex, key_hex):
     if not hmac.compare_digest(mac, tag):
         return None
     ks = _keystream(key_hex, len(ct))
+    start = time.time()
     pt = xor_bytes(ct, ks)
+    end = time.time()
+    print(f"[Analysis] Sygncryption decryption time: {(end - start)*1000:.3f} ms")
     try:
         return json.loads(pt.decode())
     except Exception:
@@ -93,11 +100,11 @@ def sygncrypt_decrypt(cipher_hex, key_hex):
 # ---------------- UDP helpers ----------------
 def udp_send(data_str, addr):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    # data_str is regular str (either JSON or hex). We'll send UTF-8 bytes.
     b = data_str.encode()
     s.sendto(b, addr)
-    print(f"[UDP] Sent {len(b)} bytes to {addr}")
     s.close()
+    print(f"[UDP] Sent {len(b)} bytes to {addr}")
+    print(f"[Analysis] Communication cost: {len(b)} bytes")
 
 def udp_listen(port):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -105,3 +112,11 @@ def udp_listen(port):
     data, addr = s.recvfrom(65535)
     s.close()
     return data.decode(), addr
+
+# ---------------- Memory usage analysis ----------------
+def log_memory_usage(tag="Process"):
+    """
+    Logs current memory usage of the running process.
+    """
+    mem = psutil.Process(os.getpid()).memory_info().rss / 1024**2
+    print(f"[Analysis] {tag} memory usage: {mem:.2f} MB")

@@ -1,0 +1,63 @@
+﻿[LOGGING] Output redirected to logs/UAV.log
+[UAV] Starting Unmanned Aerial Vehicle node...
+[Analysis] UAV Start memory usage: 24.65 MB
+[Analysis] ECC key generation time: 3.909 ms
+[+] UAV started on port 8003, waiting for incoming packets...
+[+] UAV public key saved as uav_pub.pem
+[Analysis] UAV After KeyGen memory usage: 26.00 MB
+[UDP] UAV received 716 bytes from ('127.0.0.1', 54295)
+[Analysis] UAV After Receive memory usage: 26.28 MB
+[Analysis] ECDH derivation time: 0.789 ms
+[Analysis] Sygncryption decryption time: 0.023 ms
+[Analysis] M2 decryption+parse time: 0.214 ms
+
+[+] UAV decrypted M2: {'B1': '92be04dbb88117cedb97ccf7e96f6092b9578a8212f777929e14f17991ae81e1', 'B2': '6a163156b422d200c0a3706d06df5a31467007f08569d2ec23010b6c4c911eef', 'B3': 'cedaee492080b9ff30c34e7b3a64fb2659ce99cceaa65bf6dad84a4a1891d640', 'TS2': '1762944228.133906', 'K_EU': '244d1ce09878e5cd69d824019ae5c199ee2b8b5f6a33d9ce06fc79b95935c07f'}
+[Analysis] UAV After M2 Decrypt memory usage: 26.61 MB
+[Analysis] M2 verification (hash/XOR) time: 0.030 ms
+[+] M2 verified successfully; OID_EU* = 4cbacf9dfc50c70e0448310773f9c54d039c0e9662edb2f224fd1a6828a659c5 R1 = 5931d77550679bf898fcfd7010f406c23df454cac1e6d9e67367f9b2b38388b9
+[Analysis] UAV After M2 Verify memory usage: 26.61 MB
+[Analysis] Sygncryption encryption time: 0.027 ms
+[UDP] Sent 582 bytes to ('127.0.0.1', 8001)
+[Analysis] Communication cost: 582 bytes
+[+] Sent M3 to EU
+[Analysis] UAV After M3 Sent memory usage: 26.62 MB
+--------------------------------------------------
+[LOGGING] Output redirected to logs/GCS.log
+[GCS] Starting Ground Control Station...
+[Analysis] GCS Start memory usage: 25.39 MB
+[Analysis] ECC key generation time: 3.003 ms
+[+] GCS started on port 8002
+[+] GCS public key saved as gcs_pub.pem
+[Analysis] GCS After KeyGen memory usage: 26.58 MB
+
+[+] GCS received M1 from EU001 (TS1=1762944228.1223488)
+[Analysis] ECDH derivation time: 0.593 ms
+[Analysis] M1 verification time (excluding ECDH): 0.661 ms
+[+] M1 verified successfully
+[Analysis] GCS After M1 Verify memory usage: 27.12 MB
+[+] Saved captured M1 to logs\m1_capture.json
+[Analysis] ECDH derivation time: 0.329 ms
+[Analysis] Sygncryption encryption time: 0.032 ms
+[UDP] Sent 716 bytes to ('127.0.0.1', 8003)
+[Analysis] Communication cost: 716 bytes
+[+] Sent M2 to UAV
+[Analysis] GCS After M2 Sent memory usage: 27.18 MB
+', 8003)
+[LOGGING] Output redirected to logs/EU.log
+[EU] Starting External User Node...
+[Analysis] EU Start memory usage: 24.65 MB
+[Analysis] ECC key generation time: 2.912 ms
+[Analysis] ECDH derivation time: 0.725 ms
+[+] Sending M1 to GCS
+[UDP] Sent 337 bytes to ('127.0.0.1', 8002)
+[Analysis] Communication cost: 337 bytes
+[Analysis] EU After M1 memory usage: 26.45 MB
+[UDP] EU received 582 bytes from ('127.0.0.1', 54296)
+[Analysis] EU After Receive memory usage: 26.52 MB
+[Analysis] Sygncryption decryption time: 0.021 ms
+[Analysis] M3 decryption+parse time: 0.172 ms
+
+[+] EU received M3: {'U1': 'd779f81521a564328d3d2b6040a509c571866e88c6e05c63c43277118d3ad5e2', 'AUTN': '9a9926faf2363896dfef691861d960d7b0ddc373cf4e9862a6593b3602f404ee', 'TS3': '1762944228.1368592', 'Sess_Key': 'c6fe22be02400ba25194bd760ce6837a14ae5ed86a8d2baa504988d149d2b09b'}
+[+] Mutual Authentication Success. Session Key: c6fe22be02400ba25194bd760ce6837a14ae5ed86a8d2baa504988d149d2b09b
+[Analysis] EU End memory usage: 26.54 MB
+[EU] Execution completed.

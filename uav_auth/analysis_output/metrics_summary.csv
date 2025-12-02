@@ -1,0 +1,29 @@
+entity,metric,count,mean,median,stdev
+UAV,UAV Start,1,24.65,24.65,0.0
+UAV,ecc key generation time,1,3.909,3.909,0.0
+UAV,UAV After KeyGen,1,26.0,26.0,0.0
+UAV,UAV After Receive,1,26.28,26.28,0.0
+UAV,ecdh derivation time,1,0.789,0.789,0.0
+UAV,sygncryption decryption time,1,0.023,0.023,0.0
+UAV,UAV After M2 Decrypt,1,26.61,26.61,0.0
+UAV,UAV After M2 Verify,1,26.61,26.61,0.0
+UAV,sygncryption encryption time,1,0.027,0.027,0.0
+UAV,comm_bytes,1,582,582,0.0
+UAV,UAV After M3 Sent,1,26.62,26.62,0.0
+GCS,GCS Start,1,25.39,25.39,0.0
+GCS,ecc key generation time,1,3.003,3.003,0.0
+GCS,GCS After KeyGen,1,26.58,26.58,0.0
+GCS,ecdh derivation time,2,0.46099999999999997,0.46099999999999997,0.18667619023324852
+GCS,m1 verification time (excluding ecdh),1,0.661,0.661,0.0
+GCS,GCS After M1 Verify,1,27.12,27.12,0.0
+GCS,sygncryption encryption time,1,0.032,0.032,0.0
+GCS,comm_bytes,1,716,716,0.0
+GCS,GCS After M2 Sent,1,27.18,27.18,0.0
+EU,EU Start,1,24.65,24.65,0.0
+EU,ecc key generation time,1,2.912,2.912,0.0
+EU,ecdh derivation time,1,0.725,0.725,0.0
+EU,comm_bytes,1,337,337,0.0
+EU,EU After M1,1,26.45,26.45,0.0
+EU,EU After Receive,1,26.52,26.52,0.0
+EU,sygncryption decryption time,1,0.021,0.021,0.0
+EU,EU End,1,26.54,26.54,0.0

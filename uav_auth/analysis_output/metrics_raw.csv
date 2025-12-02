@@ -1,0 +1,30 @@
+entity,metric,value
+UAV,UAV Start,24.65
+UAV,ecc key generation time,3.909
+UAV,UAV After KeyGen,26.0
+UAV,UAV After Receive,26.28
+UAV,ecdh derivation time,0.789
+UAV,sygncryption decryption time,0.023
+UAV,UAV After M2 Decrypt,26.61
+UAV,UAV After M2 Verify,26.61
+UAV,sygncryption encryption time,0.027
+UAV,comm_bytes,582
+UAV,UAV After M3 Sent,26.62
+GCS,GCS Start,25.39
+GCS,ecc key generation time,3.003
+GCS,GCS After KeyGen,26.58
+GCS,ecdh derivation time,0.593
+GCS,m1 verification time (excluding ecdh),0.661
+GCS,GCS After M1 Verify,27.12
+GCS,ecdh derivation time,0.329
+GCS,sygncryption encryption time,0.032
+GCS,comm_bytes,716
+GCS,GCS After M2 Sent,27.18
+EU,EU Start,24.65
+EU,ecc key generation time,2.912
+EU,ecdh derivation time,0.725
+EU,comm_bytes,337
+EU,EU After M1,26.45
+EU,EU After Receive,26.52
+EU,sygncryption decryption time,0.021
+EU,EU End,26.54
